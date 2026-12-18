@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Append-only landing tables written by scripts/load_raw.py. Every extract
+      batch is kept, including repeated full exports of the customer table, so
+      the history that the snapshot needs is never thrown away upstream.
+    schema: raw
+    tables:
+      - name: customers
+        description: Full customer export per batch. updated_at moves only for rows that changed.
+        columns:
+          - name: customer_id
+            tests: [not_null]
+          - name: updated_at
+            tests: [not_null]
+      - name: orders
+        description: Order events. ingested_at is when we received the row, order_ts is when it happened.
+        columns:
+          - name: order_id
+            tests: [not_null]
+          - name: order_ts
+            tests: [not_null]

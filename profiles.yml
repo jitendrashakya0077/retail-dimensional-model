@@ -1,0 +1,8 @@
+retail_dimensional:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'warehouse/retail.duckdb') }}"
+      threads: 4
+      extensions: []

@@ -1,0 +1,4 @@
+# No packages on purpose. Every test in this project is either a dbt generic
+# test or a hand-written singular test, so `dbt deps` is never needed and CI
+# has no network dependency on the dbt package hub.
+{}

@@ -1,0 +1,31 @@
+name: 'retail_dimensional'
+version: '1.0.0'
+config-version: 2
+profile: 'retail_dimensional'
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+models:
+  retail_dimensional:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
+
+snapshots:
+  retail_dimensional:
+    +target_schema: snapshots
+    +persist_docs:
+      relation: true
+      columns: true
+
+vars:
+  # An order is treated as late-arriving when it reaches us more than this
+  # many hours after the business timestamp on the event.
+  late_arrival_hours: 24

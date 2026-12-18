@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Type 2 customer dimension, one row per version of a customer.
+    columns:
+      - name: customer_sk
+        description: Surrogate key, customer_id plus the start of the validity window.
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+      - name: segment
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['retail', 'smb', 'enterprise']
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'suspended', 'churned']
+      - name: valid_from
+        tests: [not_null]
+
+  - name: fct_orders
+    description: Order fact at order grain, joined to the customer version valid at order time.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: order_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['placed', 'shipped', 'cancelled']
+      - name: gross_amount
+        tests: [not_null]

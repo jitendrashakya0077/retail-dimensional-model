@@ -1,0 +1,11 @@
+warehouse/
+data/raw/*.csv
+data/raw/*.parquet
+target/
+dbt_packages/
+logs/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+demo_output.txt
